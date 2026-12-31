@@ -1,6 +1,6 @@
 # NODO Business Club
 
-Web pública de NODO Business Club (coworking en A Coruña y Lugo) y **demo** de la capa de gestión: portal de miembros y panel interno.
+Web pública de NODO Business Club (comunidad profesional y centro de negocios en A Coruña, Lugo y online) y **demo** de la capa de gestión: portal de miembros y panel interno.
 
 - **Web pública**: Astro, HTML estático, sin JavaScript de terceros. Optimizada para SEO local, asistentes de IA (AEO) y fichas de Google Business.
 - **Demo de gestión** (`/app/`): React. No tiene servidor: los datos son ficticios y se guardan en el navegador (`localStorage`). Sirve para enseñar cómo funcionaría, no para operar.
@@ -27,15 +27,19 @@ npm run build
 
 ```
 src/
-├── data/site.ts        Datos del negocio: sedes, espacios, tarifas, FAQ. Fuente única.
+├── data/site.ts        Datos del negocio: sedes, espacios, FAQ. Fuente única.
+├── data/members.ts     Directorio de la comunidad (solo miembros que han autorizado).
 ├── data/schema.ts      Datos estructurados (schema.org) generados desde site.ts.
 ├── styles/tokens.css   Tema: colores de marca, tipografía, espaciado, radios.
 ├── styles/             Estilos de la web (global.css) y botones compartidos.
 ├── layouts/            Base.astro (web pública) y AppLayout.astro (demo).
-├── components/         Cabecera, pie, tarjetas, tarifas, FAQ, formulario.
+├── components/         Cabecera, pie, tarjetas, FAQ, formularios.
 ├── pages/
 │   ├── index.astro             Portada
-│   ├── [sede].astro            /coworking-a-coruna/ y /coworking-lugo/
+│   ├── [sede].astro            /centro-de-negocios-a-coruna/ y /centro-de-negocios-lugo/
+│   ├── comunidad/              Directorio y ficha de miembro
+│   ├── networking/             Encuentros y solicitud de participación
+│   ├── membresia/, contacto/
 │   ├── espacios/[slug].astro   Una página por espacio
 │   ├── legal/[doc].astro       Aviso legal, privacidad y cookies (borradores)
 │   └── app/                    Entrada a la demo, portal y panel
@@ -52,7 +56,7 @@ public/
 material-original/      Fotos originales, manual de marca, briefing y la web anterior. No se publica.
 ```
 
-Para cambiar un precio, una dirección o un texto de un espacio, edita `src/data/site.ts`: la web, los datos estructurados y el pie se actualizan a la vez. `public/llms.txt` y `public/robots.txt` se editan a mano.
+La web no publica precios. Para cambiar una dirección o un texto de un espacio, edita `src/data/site.ts`: la web, los datos estructurados y el pie se actualizan a la vez. `public/llms.txt` y `public/robots.txt` se editan a mano.
 
 ## Despliegue
 
@@ -79,8 +83,8 @@ Para convertir la demo en producto hace falta: base de datos, API, autenticació
 
 Lo que ya hace la web:
 
-- Una página por sede (`/coworking-a-coruna/`, `/coworking-lugo/`) con nombre, dirección y teléfono idénticos a los del pie y a los datos estructurados.
-- Datos estructurados: `Organization`, `WebSite`, `LocalBusiness` por sede (dirección, horario, mapa, ofertas), `MeetingRoom`/`Place` por espacio, `FAQPage` y `BreadcrumbList`.
+- Una página por sede (`/centro-de-negocios-a-coruna/`, `/centro-de-negocios-lugo/`) con nombre, dirección y teléfono idénticos a los del pie y a los datos estructurados.
+- Datos estructurados: `Organization`, `WebSite`, `LocalBusiness` por sede (dirección, horario, mapa), `MeetingRoom`/`Place` por espacio, `FAQPage` y `BreadcrumbList`.
 - Preguntas frecuentes con respuestas directas, pensadas para que un buscador o un asistente pueda citarlas.
 - `sitemap-index.xml`, `robots.txt` (permite los rastreadores de IA; excluye `/app/`) y `llms.txt`.
 - Título, descripción, canónica y Open Graph en todas las páginas; un único `h1` por página.
@@ -88,8 +92,8 @@ Lo que ya hace la web:
 
 Lo que hay que hacer fuera del código:
 
-1. **Fichas de Google Business**, una por sede. Categoría principal «Espacio de coworking». Nombre, dirección y teléfono escritos exactamente como en `src/data/site.ts`.
-2. En cada ficha, enlazar a **su página de sede**, no a la portada: `https://nodobc.com/coworking-a-coruna/` y `https://nodobc.com/coworking-lugo/`.
+1. **Fichas de Google Business**, una por sede. Categoría principal «Centro de negocios». Nombre, dirección y teléfono escritos exactamente como en `src/data/site.ts`.
+2. En cada ficha, enlazar a **su página de sede**, no a la portada: `https://nodobc.com/centro-de-negocios-a-coruna/` y `https://nodobc.com/centro-de-negocios-lugo/`.
 3. Subir a las fichas las fotos de `public/img/`, añadir horario, servicios (salas de reuniones, WiFi, cocina) y el enlace de reserva.
 4. Dar de alta el dominio en Google Search Console y enviar `https://nodobc.com/sitemap-index.xml`.
 5. Pedir reseñas a los miembros y responderlas.
@@ -97,8 +101,10 @@ Lo que hay que hacer fuera del código:
 ## Pendiente de confirmar o completar
 
 - **Textos legales**: `/legal/` son borradores. Faltan titular, NIF, domicilio y revisión jurídica.
-- **Formulario de contacto**: sin servidor todavía. Al enviarlo abre un correo ya redactado para `info@nodobc.com`. Conviene conectarlo a un servicio de envío con protección anti-spam.
-- **Sede de Lugo**: solo se conoce la dirección. Faltan horario, espacios, tarifas, fotos y código postal.
+- **Formularios** (contacto, participación y ficha de miembro): sin servidor todavía. Al enviarlos abren un correo ya redactado para `info@nodobc.com`. La fotografía de la ficha hay que adjuntarla a mano. Conviene conectarlos a un servicio de envío con protección anti-spam.
+- **Fotos**: faltan imágenes de personas, reuniones y actividad, y de Lugo.
+- **Demo `/app/`**: ya no se enlaza desde la web; sigue teniendo precios ficticios.
+- **Sede de Lugo**: solo se conoce la dirección. Faltan horario, espacios, fotos y código postal.
 - **Horario de A Coruña**: se publica 07:00 – 00:00 todos los días; confirmar fines de semana.
 - **Códigos postales** de las dos sedes (para los datos estructurados).
 - **Tipografía Scanno**: se carga desde cdnfonts.com. Hay que confirmar la licencia y alojarla en el propio sitio.

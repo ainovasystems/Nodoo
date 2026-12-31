@@ -1,0 +1,62 @@
+---
+import Base from '@/layouts/Base.astro';
+import PhotoHero from '@/components/PhotoHero.astro';
+import ContactBand from '@/components/ContactBand.astro';
+import { breadcrumbSchema } from '@/data/schema';
+
+const crumbs = [{ name: 'Inicio', path: '/' }, { name: 'Membresía', path: '/membresia/' }];
+---
+
+<Base title="Membresía | NODO Business Club" description="Qué aporta formar parte de NODO Business Club y cómo entrar en la comunidad. Sin matrícula y sin permanencia." schema={[breadcrumbSchema(Astro.site!, crumbs)]}>
+  <PhotoHero photo="hive" alt="Puestos de trabajo de The Hive" title="Formar parte de NODO" lead="La membresía es la entrada a una comunidad profesional que además tiene espacios donde trabajar." crumbs={crumbs}>
+    <a class="btn btn--primary btn--lg" href="/contacto/">Consultar disponibilidad</a>
+  </PhotoHero>
+
+  <p class="pledge"><span>Sin matrícula.</span> <span>Sin permanencia.</span></p>
+
+  <section class="section section--white">
+    <div class="container">
+      <div class="section__head"><h2>Qué te aporta</h2></div>
+      <ul class="ties ties--two">
+        <li>
+          <h3>Contactos que se convierten en negocio</h3>
+          <p>Reuniones y encuentros pensados para generar colaboraciones, clientes y proveedores de confianza.</p>
+        </li>
+        <li>
+          <h3>Visibilidad</h3>
+          <p>Tu ficha en el directorio de la comunidad y la ocasión de presentar tus proyectos.</p>
+        </li>
+        <li>
+          <h3>Conocimiento compartido</h3>
+          <p>Gente de sectores distintos que ya ha resuelto lo que tú estás resolviendo.</p>
+        </li>
+        <li>
+          <h3>Un lugar para tu actividad</h3>
+          <p>Puestos de trabajo, salas de reuniones y estudio en A Coruña y Lugo, según lo que necesites.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section__head"><h2>Cómo entrar</h2></div>
+      <ol class="steps">
+        <li>
+          <h3>Cuéntanos quién eres</h3>
+          <p>A qué te dedicas, qué buscas y si quieres participar presencialmente u online.</p>
+        </li>
+        <li>
+          <h3>Conócenos</h3>
+          <p>Visita uno de los espacios o asiste a un encuentro.</p>
+        </li>
+        <li>
+          <h3>Entra en la comunidad</h3>
+          <p>Sin matrícula y sin permanencia.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <ContactBand />
+</Base>

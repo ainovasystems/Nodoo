@@ -8,11 +8,10 @@ interface Props {
   eager?: boolean;
 }
 const { photo, sizes, eager = false } = Astro.props;
-const fallback = photo.w >= 1280 ? 1280 : 640;
 ---
 
 <img
-  src={`/img/${photo.src}-${fallback}.webp`}
+  src={`/img/v/${photo.src}-1600.webp`}
   srcset={photoSrcset(photo)}
   sizes={sizes}
   width={photo.w}

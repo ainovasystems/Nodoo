@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Check } from 'lucide-react';
-import { PLANES } from '@/data/site';
 import { fmtDateLong, fmtDateNum, fmtMoney, toISODate } from '../../dates';
+import { PLAN_FEATURES } from '../../seed';
 import { planById, updateMember } from '../../store';
 import { Badge, Button, Card, EmptyState, InvoiceBadge, MemberBadge, Modal, PageHead, useToast } from '../../ui';
 import type { Plan } from '../../types';
@@ -11,8 +11,7 @@ import type { ViewProps } from '../helpers';
 const SELF_SERVICE = ['hive-basic', 'hive-plus'];
 
 function featuresOf(plan: Plan): string[] {
-  const known = PLANES.find((p) => p.id === plan.id);
-  return known ? [...known.features] : [plan.description];
+  return PLAN_FEATURES[plan.id] ?? [plan.description];
 }
 
 export function Suscripcion({ state, me }: ViewProps) {

@@ -6,7 +6,7 @@ export const SITE = {
   shortName: 'NODO',
   tagline: 'Where things start to happen',
   description:
-    'Coworking, salas de reuniones y estudio profesional en A Coruña y Lugo. Puestos desde 149 € + IVA al mes, sin permanencia y sin matrícula.',
+    'Comunidad de profesionales, emprendedores y empresarios en A Coruña, Lugo y online: networking, centro de negocios y espacios de trabajo. Sin matrícula y sin permanencia.',
   email: 'info@nodobc.com',
   phone: '+34 611 724 527',
   phoneHref: '+34611724527',
@@ -33,7 +33,7 @@ export interface Sede {
 export const SEDES: Sede[] = [
   {
     id: 'coruna',
-    slug: 'coworking-a-coruna',
+    slug: 'centro-de-negocios-a-coruna',
     city: 'A Coruña',
     name: 'NODO Business Club A Coruña',
     street: 'Avenida Linares Rivas, 5, 3º',
@@ -42,11 +42,11 @@ export const SEDES: Sede[] = [
     mapsUrl: 'https://maps.app.goo.gl/HskTP73yazNzW4Ru8',
     hours: { opens: '07:00', closes: '00:00', label: '07:00 – 00:00' },
     intro:
-      'Frente al puerto, en plena Avenida Linares Rivas. Puestos de trabajo, sala de reuniones, sala ejecutiva y un estudio con vistas al mar.',
+      'La comunidad NODO en A Coruña, frente al puerto. Puestos de trabajo, sala de reuniones, sala ejecutiva y un estudio con vistas al mar.',
   },
   {
     id: 'lugo',
-    slug: 'coworking-lugo',
+    slug: 'centro-de-negocios-lugo',
     city: 'Lugo',
     name: 'NODO Business Club Lugo',
     street: 'Estrada da Granxa, 2, entreplanta',
@@ -56,7 +56,7 @@ export const SEDES: Sede[] = [
       'https://www.google.com/maps/search/?api=1&query=Estrada+da+Granxa+2+Lugo',
     hours: null,
     intro:
-      'La segunda sede de NODO, en Estrada da Granxa. El mismo modo de trabajar, ahora también en Lugo.',
+      'La comunidad NODO en Lugo, en Estrada da Granxa. Las mismas conexiones, ahora también aquí.',
   },
 ];
 
@@ -81,16 +81,15 @@ export interface Espacio {
   highlights: string[];
   details: { title: string; text: string }[];
   photos: Photo[];
-  priceFrom: string | null;
 }
 
 export const ESPACIOS: Espacio[] = [
   {
     slug: 'the-hive',
     name: 'The Hive',
-    kind: 'Coworking',
+    kind: 'Sala de trabajo',
     summary: 'Tu puesto de trabajo diario, con cajonera personal y una comunidad profesional alrededor.',
-    lead: 'La sala de coworking de NODO: puestos asignados, mobiliario ergonómico y el ritmo de trabajo de quien viene a avanzar.',
+    lead: 'La sala de trabajo de NODO: puestos asignados, mobiliario ergonómico y el ritmo de trabajo de quien viene a avanzar.',
     capacity: null,
     hours: null,
     highlights: [
@@ -115,19 +114,17 @@ export const ESPACIOS: Espacio[] = [
       },
     ],
     photos: [
-      { src: 'hive-1', alt: 'Sala de coworking The Hive con mesas de madera, sillas ergonómicas y cajoneras', w: 6000, h: 4000 },
-      { src: 'hive-2', alt: 'Puestos de trabajo de The Hive junto a plantas naturales y lámparas de pie', w: 6000, h: 4000 },
-      { src: 'hive-3', alt: 'Vista de The Hive con luz natural entrando por los ventanales', w: 2974, h: 3717 },
-      { src: 'hive-4', alt: 'Mesas de trabajo individuales en The Hive', w: 3200, h: 4000 },
+      { src: 'hive', alt: 'Sala de trabajo The Hive con mesas de madera, sillas ergonómicas y cajoneras', w: 2560, h: 1707 },
+      { src: 'hive-alfombra', alt: 'Puestos de trabajo de The Hive junto a plantas naturales y lámparas de pie', w: 2560, h: 1707 },
+      { src: 'hive-luz', alt: 'Vista de The Hive con luz natural entrando por los ventanales', w: 2048, h: 2560 },
     ],
-    priceFrom: 'Desde 149 € + IVA/mes',
   },
   {
     slug: 'chatroom',
     name: 'Chatroom',
     kind: 'Sala de reuniones',
     summary: 'Sala de reuniones para 10 personas con videoconferencia, pantalla y pizarra.',
-    lead: 'Una sala corporativa para reunirte con clientes o con tu equipo, disponible con reserva previa por horas o mediante pack mensual.',
+    lead: 'Una sala corporativa para reunirte con clientes o con tu equipo, con reserva previa.',
     capacity: 10,
     hours: null,
     highlights: [
@@ -145,14 +142,13 @@ export const ESPACIOS: Espacio[] = [
       { title: 'Mobiliario', text: 'Mesa de reunión y sillas ergonómicas de alta calidad.' },
       {
         title: 'Modalidad de uso',
-        text: 'Disponible mediante pack mensual para miembros o alquiler por horas para externos, siempre con reserva previa.',
+        text: 'Disponible para miembros y para externos, siempre con reserva previa.',
       },
     ],
     photos: [
-      { src: 'chatroom-1', alt: 'Sala de reuniones Chatroom con mesa para diez personas y pantalla de videoconferencia', w: 3854, h: 2890 },
-      { src: 'chatroom-2', alt: 'Mesa de reuniones del Chatroom con pantalla de TV en la pared', w: 5356, h: 3571 },
+      { src: 'reunion', alt: 'Sala de reuniones Chatroom con mesa para diez personas y pantalla de videoconferencia', w: 2560, h: 1920 },
+      { src: 'chatroom', alt: 'Mesa de reuniones del Chatroom con pantalla de TV en la pared', w: 2560, h: 1707 },
     ],
-    priceFrom: 'Desde 20 €/h + IVA',
   },
   {
     slug: 'the-office',
@@ -179,10 +175,9 @@ export const ESPACIOS: Espacio[] = [
       },
     ],
     photos: [
-      { src: 'office-1', alt: 'The Office: sala ejecutiva con ventanales y vistas al puerto de A Coruña', w: 4032, h: 3024 },
-      { src: 'office-2', alt: 'Vistas al mar y al puerto desde los ventanales de The Office', w: 5366, h: 3577 },
+      { src: 'despacho', alt: 'The Office: sala ejecutiva con ventanales y vistas al puerto de A Coruña', w: 2560, h: 1920 },
+      { src: 'vistas', alt: 'Vistas al mar y al puerto desde los ventanales de The Office', w: 2560, h: 1707 },
     ],
-    priceFrom: '2.475 € + IVA/mes',
   },
   {
     slug: 'atlantic-studio',
@@ -221,18 +216,17 @@ export const ESPACIOS: Espacio[] = [
       { title: 'Horario de acceso', text: 'Disponible de 07:00 a 21:00.' },
     ],
     photos: [
-      { src: 'atlantic-1', alt: 'Atlantic Studio con mesa de reuniones para doce personas y ventanales al mar', w: 6000, h: 4000 },
-      { src: 'atlantic-2', alt: 'Ventanales de madera de Atlantic Studio con luz natural', w: 6000, h: 4000 },
-      { src: 'atlantic-3', alt: 'Vistas al puerto de A Coruña desde Atlantic Studio', w: 5715, h: 3810 },
+      { src: 'sala', alt: 'Atlantic Studio con mesa de reuniones para doce personas y ventanales al mar', w: 2560, h: 1707 },
+      { src: 'ventanales', alt: 'Ventanales de madera de Atlantic Studio con luz natural', w: 2560, h: 1707 },
+      { src: 'puerto', alt: 'Vistas al puerto de A Coruña desde Atlantic Studio', w: 2560, h: 1707 },
     ],
-    priceFrom: 'Desde 190 € + IVA',
   },
   {
     slug: 'espacios-comunes',
     name: 'Espacios comunes',
     kind: 'Hall, zona de estar y cocina-bar',
     summary: 'Sofás, cocina equipada y zona de estar para las pausas, el café y las conversaciones que no caben en una sala.',
-    lead: 'Incluidos en todos los planes. El lugar donde se hace una llamada rápida, se toma un café o se conoce a quien trabaja en la mesa de al lado.',
+    lead: 'Incluidos para todos los miembros. El lugar donde se hace una llamada rápida, se toma un café o se conoce a quien trabaja en la mesa de al lado.',
     capacity: null,
     hours: null,
     highlights: [
@@ -253,92 +247,7 @@ export const ESPACIOS: Espacio[] = [
       { title: 'Aseos', text: 'Acceso a 2 aseos.' },
     ],
     photos: [
-      { src: 'comunes-1', alt: 'Zona de estar de NODO con mesa alta y taburetes sobre una alfombra', w: 2880, h: 3841 },
-    ],
-    priceFrom: 'Incluido en todos los planes',
-  },
-];
-
-export interface Tarifa {
-  name: string;
-  price: string;
-  unit: string;
-  note?: string;
-}
-
-export const PLANES = [
-  {
-    id: 'hive-basic',
-    name: 'The Hive Basic',
-    price: 149,
-    unit: '+ IVA/mes',
-    features: [
-      'Escritorio estándar asignado al llegar',
-      'WiFi de alta velocidad',
-      'Cajonera personal',
-      'Acceso a zonas comunes',
-    ],
-    featured: false,
-  },
-  {
-    id: 'hive-plus',
-    name: 'The Hive Plus',
-    price: 199,
-    unit: '+ IVA/mes',
-    features: [
-      'Escritorio a elegir según disponibilidad',
-      'WiFi de alta velocidad',
-      'Cajonera personal',
-      'Acceso a zonas comunes',
-    ],
-    featured: true,
-  },
-] as const;
-
-export const TARIFAS_SALAS: { space: string; slug: string; groups: { title: string; rows: Tarifa[] }[]; note?: string }[] = [
-  {
-    space: 'Chatroom',
-    slug: 'chatroom',
-    groups: [
-      {
-        title: 'Miembros (Hivers)',
-        rows: [
-          { name: 'Pack 4 horas al mes', price: '50 €', unit: '+ IVA' },
-          { name: 'Pack 10 horas al mes', price: '100 €', unit: '+ IVA' },
-        ],
-      },
-      { title: 'Externos', rows: [{ name: 'Por hora', price: '20 €/h', unit: '+ IVA' }] },
-    ],
-  },
-  {
-    space: 'Atlantic Studio',
-    slug: 'atlantic-studio',
-    groups: [
-      {
-        title: 'Alquiler por jornada',
-        rows: [
-          { name: 'Medio día (mañana o tarde)', price: '190 €', unit: '+ IVA' },
-          { name: 'Día completo', price: '320 €', unit: '+ IVA' },
-        ],
-      },
-      {
-        title: 'Miembros (Hivers)',
-        rows: [
-          { name: 'Pack 4 horas al mes', price: '160 €/mes', unit: '+ IVA' },
-          { name: 'Pack 10 horas al mes', price: '300 €/mes', unit: '+ IVA' },
-        ],
-      },
-    ],
-    note: 'Horario del estudio: 07:00 – 21:00.',
-  },
-  {
-    space: 'The Office',
-    slug: 'the-office',
-    groups: [
-      {
-        title: 'Alquiler mensual',
-        rows: [{ name: 'Oficina con vistas al mar', price: '2.475 €', unit: '+ IVA/mes' }],
-      },
+      { src: 'comunes', alt: 'Zona de estar de NODO con mesa alta y taburetes sobre una alfombra', w: 1920, h: 2560 },
     ],
   },
 ];
@@ -346,46 +255,37 @@ export const TARIFAS_SALAS: { space: string; slug: string; groups: { title: stri
 export const FAQS: { q: string; a: string }[] = [
   {
     q: '¿Qué es NODO Business Club?',
-    a: 'NODO Business Club es un espacio de coworking con sedes en A Coruña y Lugo. Ofrece puestos de trabajo mensuales, salas de reuniones por horas, una sala ejecutiva y un estudio polivalente, pensado para profesionales independientes, teletrabajadores y empresas.',
+    a: 'NODO Business Club es una comunidad de profesionales, emprendedores y empresarios que comparten conocimientos, establecen conexiones y generan nuevas oportunidades de negocio. Cuenta además con centro de negocios en A Coruña y Lugo.',
   },
   {
-    q: '¿Dónde están las sedes de NODO?',
-    a: 'NODO tiene dos sedes en Galicia: en A Coruña, en Avenida Linares Rivas, 5, 3º, frente al puerto; y en Lugo, en Estrada da Granxa, 2, entreplanta.',
+    q: '¿La comunidad es presencial u online?',
+    a: 'Las dos cosas. Se puede participar en NODO desde sus espacios de A Coruña y Lugo o a través de los encuentros online.',
   },
   {
-    q: '¿Cuánto cuesta un puesto de coworking en NODO?',
-    a: 'El plan The Hive Basic cuesta 149 € + IVA al mes e incluye escritorio estándar, WiFi de alta velocidad, cajonera personal y acceso a las zonas comunes. El plan The Hive Plus cuesta 199 € + IVA al mes y permite elegir escritorio según disponibilidad.',
+    q: '¿Hay matrícula o permanencia?',
+    a: 'No. En NODO no hay matrícula ni permanencia.',
   },
   {
-    q: '¿Hay permanencia o matrícula?',
-    a: 'No. Los planes de coworking de NODO no tienen permanencia ni matrícula.',
+    q: '¿Puedo asistir a un encuentro sin ser miembro?',
+    a: 'Sí. A los encuentros profesionales pueden asistir participantes externos, previamente validados por NODO. Rellena el cuestionario de participación y te responderemos.',
   },
   {
-    q: '¿Puedo alquilar una sala de reuniones sin ser miembro?',
-    a: 'Sí. La sala Chatroom, con capacidad para 10 personas, videoconferencia HD, pantalla y pizarra, se alquila a externos por 20 € + IVA la hora. Los miembros disponen de packs mensuales de 4 horas (50 € + IVA) y 10 horas (100 € + IVA).',
+    q: '¿Dónde están los espacios de NODO?',
+    a: 'En A Coruña, en Avenida Linares Rivas, 5, 3º, frente al puerto; y en Lugo, en Estrada da Granxa, 2, entreplanta.',
   },
   {
     q: '¿Qué horario tiene NODO?',
     a: 'La sede de A Coruña abre de 07:00 a 00:00. Atlantic Studio está disponible de 07:00 a 21:00.',
   },
   {
-    q: '¿Se puede alquilar un espacio para sesiones de fotos o eventos?',
-    a: 'Sí. Atlantic Studio es una sala polivalente para hasta 12 personas con fondo fotográfico de 170 cm, cambiador, burro para ropa, luz natural y vistas al mar. Se alquila por medio día (190 € + IVA) o día completo (320 € + IVA).',
-  },
-  {
-    q: '¿Qué incluyen las zonas comunes?',
-    a: 'Hall y zona de estar con sofás, cocina-bar equipada con microondas, hervidor, nevera, cafetera, vajilla y cubiertos, y acceso a 2 aseos. Están incluidas en todos los planes.',
-  },
-  {
-    q: '¿Cómo reservo una sala o una visita?',
-    a: 'Puedes escribir a info@nodobc.com, llamar al +34 611 724 527 o enviar el formulario de contacto de la web indicando la sede y el espacio que te interesa.',
+    q: '¿Cómo consulto disponibilidad?',
+    a: 'Envía el formulario de contacto indicando la sede y lo que necesitas, escribe a info@nodobc.com o llama al +34 611 724 527.',
   },
 ];
 
 /** Devuelve las URLs de una foto en sus anchos generados. */
 export function photoSrcset(p: Photo): string {
-  return [640, 1280, 1920]
-    .filter((w) => w <= p.w)
-    .map((w) => `/img/${p.src}-${w}.webp ${w}w`)
+  return [800, 1600, 2560]
+    .map((w) => `/img/v/${p.src}-${w}.webp ${Math.min(w, p.w)}w`)
     .join(', ');
 }

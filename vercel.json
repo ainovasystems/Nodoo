@@ -6,6 +6,8 @@
   "cleanUrls": true,
   "trailingSlash": true,
   "redirects": [
+    { "source": "/coworking-a-coruna/", "destination": "/centro-de-negocios-a-coruna/", "permanent": true },
+    { "source": "/coworking-lugo/", "destination": "/centro-de-negocios-lugo/", "permanent": true },
     { "source": "/index.html", "destination": "/", "permanent": true },
     { "source": "/the-hive.html", "destination": "/espacios/the-hive/", "permanent": true },
     { "source": "/chatroom.html", "destination": "/espacios/chatroom/", "permanent": true },

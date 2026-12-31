@@ -2,7 +2,7 @@
 // El NAP (nombre, dirección, teléfono) sale de site.ts para que coincida
 // exactamente con lo que se ve en la web y con las fichas de Google Business.
 
-import { ESPACIOS, FAQS, PLANES, SEDES, SITE, type Espacio, type Sede } from './site';
+import { ESPACIOS, FAQS, SEDES, SITE, type Espacio, type Sede } from './site';
 
 const abs = (site: URL | string, path: string) => new URL(path, site).toString();
 
@@ -48,21 +48,9 @@ export function websiteSchema(site: URL | string) {
 }
 
 export function sedeSchema(site: URL | string, sede: Sede) {
-  const offers =
-    sede.id === 'coruna'
-      ? PLANES.map((p) => ({
-          '@type': 'Offer',
-          name: p.name,
-          price: p.price,
-          priceCurrency: 'EUR',
-          description: `${p.features.join('. ')}. Precio mensual sin IVA, sin permanencia y sin matrícula.`,
-          url: abs(site, '/#tarifas'),
-        }))
-      : undefined;
   return {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
-    additionalType: 'https://www.wikidata.org/wiki/Q1124538', // coworking
     '@id': sedeId(site, sede),
     name: sede.name,
     description: sede.intro,
@@ -71,7 +59,6 @@ export function sedeSchema(site: URL | string, sede: Sede) {
     logo: abs(site, '/img/logo.png'),
     telephone: SITE.phone,
     email: SITE.email,
-    priceRange: '€€',
     parentOrganization: { '@id': orgId(site) },
     address: {
       '@type': 'PostalAddress',
@@ -92,7 +79,6 @@ export function sedeSchema(site: URL | string, sede: Sede) {
           },
         }
       : {}),
-    ...(offers ? { makesOffer: offers } : {}),
     ...(sede.id === 'coruna'
       ? {
           containsPlace: ESPACIOS.map((e) => ({ '@id': abs(site, `/espacios/${e.slug}/#espacio`) })),
@@ -114,7 +100,7 @@ export function espacioSchema(site: URL | string, e: Espacio) {
     name: `${e.name} · ${SITE.name}`,
     description: e.summary,
     url: abs(site, `/espacios/${e.slug}/`),
-    image: e.photos.map((p) => abs(site, `/img/${p.src}-1280.webp`)),
+    image: e.photos.map((p) => abs(site, `/img/v/${p.src}-1600.webp`)),
     ...(isRoom ? { maximumAttendeeCapacity: e.capacity } : {}),
     containedInPlace: { '@id': sedeId(site, coruna) },
     address: {

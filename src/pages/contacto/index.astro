@@ -1,0 +1,36 @@
+---
+import Base from '@/layouts/Base.astro';
+import PhotoHero from '@/components/PhotoHero.astro';
+import LeadForm from '@/components/LeadForm.astro';
+import { SEDES, SITE } from '@/data/site';
+import { breadcrumbSchema } from '@/data/schema';
+
+const crumbs = [{ name: 'Inicio', path: '/' }, { name: 'Contacto', path: '/contacto/' }];
+---
+
+<Base title="Contacto: consultar disponibilidad | NODO Business Club" description="Consulta disponibilidad en NODO Business Club, en A Coruña, Lugo u online." schema={[breadcrumbSchema(Astro.site!, crumbs)]}>
+  <PhotoHero photo="puerto" alt="Vistas al puerto de A Coruña desde NODO" title="Consulta disponibilidad" lead="Dinos dónde y qué necesitas. Te respondemos para concretar día y hora." crumbs={crumbs} />
+
+  <section class="section section--dark on-dark">
+    <div class="container contact">
+      <div class="contact__aside">
+        <div class="section__head section__head--flush">
+          <h2>Hablemos</h2>
+        </div>
+        <dl class="contact__list">
+          <div><dt>Teléfono</dt><dd><a href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a></dd></div>
+          <div><dt>Email</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
+          {
+            SEDES.map((s) => (
+              <div>
+                <dt>{s.city}</dt>
+                <dd><a href={s.mapsUrl} target="_blank" rel="noopener">{s.street}, {s.locality}</a></dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+      <LeadForm />
+    </div>
+  </section>
+</Base>

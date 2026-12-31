@@ -1,0 +1,27 @@
+---
+import type { Member } from '@/data/members';
+
+interface Props {
+  member: Member;
+}
+const { member: m } = Astro.props;
+const fullName = `${m.firstName} ${m.lastName}`;
+---
+
+<article class="member">
+  <img class="member__photo" src={m.photo} alt={`Fotografía de ${fullName}`} width="480" height="480" loading="lazy" />
+  <div class="member__body">
+    <h3>{fullName}</h3>
+    <p class="member__company">{m.company}</p>
+    <p class="member__sector"><span class="chip">{m.sector}</span></p>
+    <p>{m.description}</p>
+    <h4>Servicios que ofrece</h4>
+    <ul class="checklist">
+      {m.services.map((s) => <li>{s}</li>)}
+    </ul>
+    <p class="member__links">
+      {m.web && <a class="text-link" href={m.web} rel="noopener" target="_blank">Web de {m.company}</a>}
+      {m.linkedin && <a class="text-link" href={m.linkedin} rel="noopener" target="_blank">LinkedIn</a>}
+    </p>
+  </div>
+</article>

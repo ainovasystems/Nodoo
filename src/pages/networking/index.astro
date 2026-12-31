@@ -1,0 +1,42 @@
+---
+import Base from '@/layouts/Base.astro';
+import PhotoHero from '@/components/PhotoHero.astro';
+import MeetingInvite from '@/components/MeetingInvite.astro';
+import ContactBand from '@/components/ContactBand.astro';
+import { breadcrumbSchema } from '@/data/schema';
+
+const crumbs = [{ name: 'Inicio', path: '/' }, { name: 'Networking', path: '/networking/' }];
+---
+
+<Base title="Networking y encuentros profesionales | NODO Business Club" description="Reuniones entre miembros y encuentros con profesionales externos, presenciales y online, en NODO Business Club." schema={[breadcrumbSchema(Astro.site!, crumbs)]}>
+  <PhotoHero photo="reunion" alt="Sala de reuniones Chatroom" title="Networking y encuentros profesionales" lead="Conocer a la persona adecuada cambia un proyecto. En NODO provocamos esas conversaciones." crumbs={crumbs}>
+    <a class="btn btn--primary btn--lg" href="/networking/participar/">Solicitar participación</a>
+  </PhotoHero>
+
+  <section class="section section--white">
+    <div class="container">
+      <div class="section__head"><h2>Qué hacemos</h2></div>
+      <ul class="ties ties--two">
+        <li>
+          <h3>Reuniones internas</h3>
+          <p>Los miembros se conocen, comparten lo que saben y detectan dónde pueden ayudarse.</p>
+        </li>
+        <li>
+          <h3>Encuentros con externos</h3>
+          <p>Profesionales de fuera del club aportan miradas y contactos nuevos. NODO valida antes a cada participante.</p>
+        </li>
+        <li>
+          <h3>Presentación de proyectos</h3>
+          <p>Un momento para contar en qué trabajas, qué necesitas y qué oportunidades de colaboración abres.</p>
+        </li>
+        <li>
+          <h3>Presencial y online</h3>
+          <p>En A Coruña, en Lugo o desde donde estés.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <MeetingInvite />
+  <ContactBand />
+</Base>

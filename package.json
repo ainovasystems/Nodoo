@@ -3,7 +3,7 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "NODO Business Club - web pública y demo de gestión (portal de miembros y panel interno)",
+  "description": "NODO Business Club - comunidad profesional: web pública y demo de gestión (portal de miembros y panel interno)",
   "engines": {
     "node": ">=22"
   },

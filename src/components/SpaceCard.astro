@@ -9,7 +9,7 @@ interface Props {
 const { espacio, wide = false } = Astro.props;
 ---
 
-<article class:list={['space-card', { 'space-card--wide': wide }]} data-reveal>
+<article class:list={['space-card', { 'space-card--wide': wide }]}>
   <div class="space-card__media">
     <Picture photo={espacio.photos[0]} sizes={wide ? '(min-width: 1020px) 600px, 100vw' : '(min-width: 1020px) 400px, (min-width: 700px) 50vw, 100vw'} />
   </div>
@@ -19,7 +19,6 @@ const { espacio, wide = false } = Astro.props;
     <p class="space-card__summary">{espacio.summary}</p>
     <div class="space-card__meta">
       {espacio.capacity && <span class="chip">Hasta {espacio.capacity} personas</span>}
-      {espacio.priceFrom && <span class="chip">{espacio.priceFrom}</span>}
     </div>
   </div>
 </article>
