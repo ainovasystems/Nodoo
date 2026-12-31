@@ -1,6 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
-import Crumbs from '@/components/Crumbs.astro';
+import PhotoHero from '@/components/PhotoHero.astro';
 import Field from '@/components/Field.astro';
 import Consent from '@/components/Consent.astro';
 import { SITE } from '@/data/site';
@@ -10,15 +10,7 @@ const f = 'ficha';
 ---
 
 <Base title="Ficha de miembro | NODO Business Club" description="Formulario para que los miembros de NODO aparezcan en el directorio de la comunidad." noindex>
-  <Crumbs items={crumbs} />
-  <section class="page-intro">
-    <div class="container stack">
-      <h1>Tu ficha en el directorio</h1>
-      <p class="lead">
-        Al enviar se abre un correo con tus respuestas. <strong>Adjunta tu fotografía a ese correo</strong> antes de enviarlo.
-      </p>
-    </div>
-  </section>
+  <PhotoHero photo="ventanales" alt="Ventanales de Atlantic Studio" title="Tu ficha en el directorio" lead="Al enviar se abre un correo con tus respuestas. Adjunta tu fotografía a ese correo antes de enviarlo." crumbs={crumbs} />
 
   <section class="section section--white">
     <div class="container narrow">

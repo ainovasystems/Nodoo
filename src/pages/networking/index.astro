@@ -1,28 +1,17 @@
 ---
 import Base from '@/layouts/Base.astro';
-import Crumbs from '@/components/Crumbs.astro';
+import PhotoHero from '@/components/PhotoHero.astro';
 import MeetingInvite from '@/components/MeetingInvite.astro';
 import ContactBand from '@/components/ContactBand.astro';
-import Picture from '@/components/Picture.astro';
-import { ESPACIOS } from '@/data/site';
 import { breadcrumbSchema } from '@/data/schema';
 
 const crumbs = [{ name: 'Inicio', path: '/' }, { name: 'Networking', path: '/networking/' }];
-const room = ESPACIOS.find((e) => e.slug === 'chatroom')!.photos[0];
 ---
 
 <Base title="Networking y encuentros profesionales | NODO Business Club" description="Reuniones entre miembros y encuentros con profesionales externos, presenciales y online, en NODO Business Club." schema={[breadcrumbSchema(Astro.site!, crumbs)]}>
-  <Crumbs items={crumbs} />
-  <section class="page-intro">
-    <div class="container split split--center">
-      <div class="stack">
-        <h1>Networking y encuentros profesionales</h1>
-        <p class="lead">Conocer a la persona adecuada cambia un proyecto. En NODO provocamos esas conversaciones.</p>
-        <a class="btn btn--primary btn--lg" href="/networking/participar/">Solicitar participación</a>
-      </div>
-      <figure class="photo-round"><Picture photo={room} sizes="(min-width: 900px) 560px, 100vw" eager /></figure>
-    </div>
-  </section>
+  <PhotoHero photo="reunion" alt="Sala de reuniones Chatroom" title="Networking y encuentros profesionales" lead="Conocer a la persona adecuada cambia un proyecto. En NODO provocamos esas conversaciones." crumbs={crumbs}>
+    <a class="btn btn--primary btn--lg" href="/networking/participar/">Solicitar participación</a>
+  </PhotoHero>
 
   <section class="section section--white">
     <div class="container">

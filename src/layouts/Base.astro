@@ -1,6 +1,7 @@
 ---
 // Plantilla de todas las páginas públicas: metadatos SEO, cabecera y pie.
 import '@/styles/global.css';
+import '@/styles/premium.css';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import { SITE } from '@/data/site';
@@ -83,13 +84,9 @@ const ogImage = new URL(image, Astro.site);
         });
       }
 
-      // Borde de la cabecera al desplazarse
-      const header = document.querySelector<HTMLElement>('[data-header]');
-      if (header) {
-        const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
-        onScroll();
-        window.addEventListener('scroll', onScroll, { passive: true });
-      }
+    </script>
+    <script>
+      import '@/scripts/premium';
     </script>
   </body>
 </html>

@@ -1,6 +1,8 @@
 ---
 import Base from '@/layouts/Base.astro';
-import Cluster from '@/components/Cluster.astro';
+import Hero from '@/components/Hero.astro';
+import Story from '@/components/Story.astro';
+import Rail from '@/components/Rail.astro';
 import Picture from '@/components/Picture.astro';
 import MeetingInvite from '@/components/MeetingInvite.astro';
 import ContactBand from '@/components/ContactBand.astro';
@@ -14,89 +16,57 @@ const port = ESPACIOS.find((e) => e.slug === 'the-office')!.photos[1];
 ---
 
 <Base title="NODO Business Club | Comunidad profesional en A Coruña y Lugo" description={SITE.description} schema={schema}>
-  <section class="hero on-dark">
-    <div class="container hero__grid">
-      <div class="hero__copy">
-        <h1 class="hero__title">Un entorno para trabajar, conectar y crecer.</h1>
-        <p class="lead">
-          NODO Business Club es una comunidad de profesionales, emprendedores y empresarios que comparten conocimientos, establecen
-          conexiones y generan nuevas oportunidades de negocio.
-        </p>
-        <div class="hero__cta">
-          <a class="btn btn--primary btn--lg" href="/contacto/">Consultar disponibilidad</a>
-          <a class="btn btn--on-dark btn--lg" href="/networking/participar/">Solicitar participación</a>
-        </div>
-      </div>
-      <Cluster />
+  <Hero />
+
+  <section class="section">
+    <div class="container statement">
+      <h2>Lo que importa de NODO es quién está dentro</h2>
+      <p class="statement__text" data-words>
+        Entras para conocer a otras personas que construyen empresa, encontrar colaboradores, presentar lo que haces y descubrir sinergias.
+      </p>
+      <p class="lead">
+        NODO es una comunidad profesional y un centro de negocios. Los espacios de A Coruña y Lugo son parte de la experiencia, y si
+        prefieres participar online, también formas parte.
+      </p>
     </div>
   </section>
 
   <p class="pledge"><span>Sin matrícula.</span> <span>Sin permanencia.</span></p>
 
-  <section class="section">
-    <div class="container manifesto">
-      <h2>Lo que importa de NODO es quién está dentro</h2>
-      <div class="prose">
-        <p class="lead">
-          NODO es una comunidad profesional y un centro de negocios. Entras para conocer a otras personas que construyen empresa, encontrar
-          colaboradores, presentar lo que haces y descubrir sinergias.
-        </p>
-        <p class="lead">
-          Los espacios de A Coruña y Lugo son parte de la experiencia: el sitio donde esas conexiones ocurren. Y si prefieres participar
-          online, también formas parte.
-        </p>
-      </div>
-    </div>
-  </section>
+  <Story />
 
-  <section class="section section--white">
-    <div class="container">
-      <div class="section__head">
-        <h2>Cómo se conecta en NODO</h2>
-      </div>
-      <ul class="ties">
-        <li>
-          <h3>Entre miembros</h3>
-          <p>Reuniones internas para conocerse, compartir conocimiento y presentar proyectos.</p>
-        </li>
-        <li>
-          <h3>Con profesionales externos</h3>
-          <p>Encuentros abiertos a participantes invitados, validados previamente por NODO.</p>
-        </li>
-        <li>
-          <h3>Presencial u online</h3>
-          <p>Encuentros en nuestros espacios y a distancia, para que la comunidad no dependa de una mesa.</p>
-        </li>
-      </ul>
-      <p class="section__more"><a class="btn btn--ghost btn--lg" href="/networking/">Ver cómo funciona el networking</a></p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container split split--center">
-      <figure class="photo-round"><Picture photo={ESPACIOS[0].photos[0]} sizes="(min-width: 900px) 560px, 100vw" /></figure>
-      <div class="stack">
-        <h2>Personas y empresas reales</h2>
-        <p class="lead">
-          Detrás de NODO hay profesionales con nombre, oficio y servicios. El directorio de la comunidad permite ver quién forma parte del
-          club y a qué se dedica.
-        </p>
-        <a class="btn btn--dark btn--lg" href="/comunidad/">Conocer la comunidad</a>
-      </div>
+  <section class="banner on-dark">
+    <img class="banner__img" data-depth src="/img/v/hive-1600.webp" srcset="/img/v/hive-800.webp 800w, /img/v/hive-1600.webp 1600w, /img/v/hive-2560.webp 2560w" sizes="100vw" alt="Puestos de trabajo de The Hive" loading="lazy" />
+    <div class="container banner__content">
+      <h2>Personas y empresas reales</h2>
+      <p class="hero__lead">
+        Detrás de NODO hay profesionales con nombre, oficio y servicios. El directorio de la comunidad permite ver quién forma parte del
+        club y a qué se dedica.
+      </p>
+      <a class="btn btn--primary btn--lg" href="/comunidad/">Conocer la comunidad</a>
     </div>
   </section>
 
   <MeetingInvite />
 
+  <section class="section">
+    <div class="container">
+      <div class="section__head">
+        <h2>Espacios que acompañan</h2>
+        <p class="lead">Para desarrollar tu actividad, reunirte y recibir a tus clientes en A Coruña.</p>
+      </div>
+    </div>
+    <Rail />
+  </section>
+
   <section class="section section--white">
     <div class="container">
       <div class="section__head">
         <h2>Dos ciudades donde encontrarnos</h2>
-        <p class="lead">Espacios para desarrollar tu actividad, reunirte y recibir a tus clientes.</p>
       </div>
       <div class="cities">
         <a class="city" href={`/${SEDES[0].slug}/`}>
-          <Picture photo={port} sizes="(min-width: 800px) 600px, 100vw" />
+          <Picture photo={port} sizes="(min-width: 800px) 700px, 100vw" />
           <span class="city__label"><strong>A Coruña</strong> {SEDES[0].street}</span>
         </a>
         <a class="city city--plain" href={`/${SEDES[1].slug}/`}>

@@ -1,6 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
-import Crumbs from '@/components/Crumbs.astro';
+import PhotoHero from '@/components/PhotoHero.astro';
 import Field from '@/components/Field.astro';
 import Consent from '@/components/Consent.astro';
 import { SEDES, SITE } from '@/data/site';
@@ -12,13 +12,7 @@ const where = [...SEDES.map((s) => `Presencial en ${s.city}`), 'Online', 'Me da 
 ---
 
 <Base title="Solicitar participación en un encuentro | NODO Business Club" description="Cuéntanos quién eres y a qué te dedicas para participar en el próximo encuentro profesional de NODO." schema={[breadcrumbSchema(Astro.site!, crumbs)]}>
-  <Crumbs items={crumbs} />
-  <section class="page-intro">
-    <div class="container stack">
-      <h1>Solicita participar en un encuentro</h1>
-      <p class="lead">Cuéntanos quién eres y a qué te dedicas. NODO revisa cada solicitud antes de confirmar la plaza.</p>
-    </div>
-  </section>
+  <PhotoHero photo="sala" alt="Mesa de reuniones junto a los ventanales" title="Solicita participar en un encuentro" lead="Cuéntanos quién eres y a qué te dedicas. NODO revisa cada solicitud antes de confirmar la plaza." crumbs={crumbs} />
 
   <section class="section section--white">
     <div class="container narrow">

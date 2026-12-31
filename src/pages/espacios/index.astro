@@ -1,6 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
-import Crumbs from '@/components/Crumbs.astro';
+import PhotoHero from '@/components/PhotoHero.astro';
 import SpaceCard from '@/components/SpaceCard.astro';
 import ContactBand from '@/components/ContactBand.astro';
 import { ESPACIOS, SEDES } from '@/data/site';
@@ -11,13 +11,7 @@ const [coruna, lugo] = SEDES;
 ---
 
 <Base title="Espacios en A Coruña y Lugo | NODO Business Club" description="Instalaciones de NODO Business Club: puestos de trabajo, salas de reuniones y estudio en A Coruña y Lugo." schema={[breadcrumbSchema(Astro.site!, crumbs)]}>
-  <Crumbs items={crumbs} />
-  <section class="page-intro">
-    <div class="container stack">
-      <h1>Espacios</h1>
-      <p class="lead">Donde la comunidad se encuentra y donde puedes desarrollar tu actividad.</p>
-    </div>
-  </section>
+  <PhotoHero photo="vistas" alt="El puerto de A Coruña desde NODO" title="Espacios" lead="Donde la comunidad se encuentra y donde puedes desarrollar tu actividad." crumbs={crumbs} />
 
   <section class="section section--white">
     <div class="container">

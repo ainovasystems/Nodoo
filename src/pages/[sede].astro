@@ -2,6 +2,7 @@
 // Página de cada sede. Es la URL que debe enlazarse desde su ficha de
 // Google Business: mismo nombre, dirección y teléfono que en la ficha.
 import Base from '@/layouts/Base.astro';
+import PhotoHero from '@/components/PhotoHero.astro';
 import Picture from '@/components/Picture.astro';
 import SpaceCard from '@/components/SpaceCard.astro';
 import Faq from '@/components/Faq.astro';
@@ -54,21 +55,12 @@ const description = isCoruna
 ---
 
 <Base title={`Centro de negocios en ${sede.city} | NODO Business Club`} description={description} schema={[sedeSchema(site, sede), breadcrumbSchema(site, crumbs), faqSchema(faqs)]}>
-  <nav class="breadcrumb container" aria-label="Ruta de navegación">
-    <ol>
-      <li><a href="/">Inicio</a></li>
-      <li aria-current="page">Centro de negocios en {sede.city}</li>
-    </ol>
-  </nav>
+  <PhotoHero photo={isCoruna ? 'vistas' : 'hive-luz'} alt={isCoruna ? 'El puerto de A Coruña desde NODO' : 'The Hive, en la sede de A Coruña'} title={`NODO en ${sede.city}`} lead={sede.intro} crumbs={crumbs}>
+    <a class="btn btn--primary btn--lg" href="#visita">Consultar disponibilidad</a>
+  </PhotoHero>
 
-  <section class="page-hero">
-    <div class="container page-hero__grid">
-      <div class="page-hero__copy">
-        <p class="page-hero__kind">Comunidad profesional y centro de negocios</p>
-        <h1>NODO en {sede.city}</h1>
-        <p class="lead">{sede.intro}</p>
-        <a class="btn btn--primary btn--lg" href="#visita">Consultar disponibilidad</a>
-      </div>
+  <section class="section">
+    <div class="container">
       <dl class="facts">
         <div><dt>Dirección</dt><dd>{sede.street}, {sede.locality}</dd></div>
         {sede.hours && <div><dt>Horario</dt><dd>{sede.hours.label}</dd></div>}

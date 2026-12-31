@@ -100,7 +100,7 @@ export function espacioSchema(site: URL | string, e: Espacio) {
     name: `${e.name} · ${SITE.name}`,
     description: e.summary,
     url: abs(site, `/espacios/${e.slug}/`),
-    image: e.photos.map((p) => abs(site, `/img/${p.src}-1280.webp`)),
+    image: e.photos.map((p) => abs(site, `/img/v/${p.src}-1600.webp`)),
     ...(isRoom ? { maximumAttendeeCapacity: e.capacity } : {}),
     containedInPlace: { '@id': sedeId(site, coruna) },
     address: {

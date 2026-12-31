@@ -1,0 +1,55 @@
+---
+// Portada a pantalla completa: tres fotos reales que se funden, con control
+// propio (los nodos) y pausa.
+const slides = [
+  { src: 'sala', label: 'Reunirse', alt: 'Mesa de reuniones junto a los ventanales, en NODO A Coruña' },
+  { src: 'hive-alfombra', label: 'Trabajar', alt: 'Mesas de trabajo compartidas de The Hive' },
+  { src: 'vistas', label: 'A Coruña', alt: 'El puerto de A Coruña desde los ventanales de NODO' },
+];
+---
+
+<section class="hero on-dark" data-hero>
+  <div class="hero__stage">
+    {
+      slides.map((s, i) => (
+        <img
+          class:list={['hero__slide', { 'is-active': i === 0 }]}
+          src={`/img/v/${s.src}-1600.webp`}
+          srcset={`/img/v/${s.src}-800.webp 800w, /img/v/${s.src}-1600.webp 1600w, /img/v/${s.src}-2560.webp 2560w`}
+          sizes="100vw"
+          alt={s.alt}
+          fetchpriority={i === 0 ? 'high' : 'low'}
+        />
+      ))
+    }
+  </div>
+  <div class="container hero__content">
+    <h1 class="hero__title">
+      <span class="line"><span>Un entorno para</span></span>
+      <span class="line"><span>trabajar, conectar</span></span>
+      <span class="line"><span>y crecer.</span></span>
+    </h1>
+    <div class="hero__row">
+      <p class="hero__lead">
+        NODO Business Club es una comunidad de profesionales, emprendedores y empresarios que comparten conocimientos, establecen
+        conexiones y generan nuevas oportunidades de negocio.
+      </p>
+      <div class="hero__cta">
+        <a class="btn btn--primary btn--lg" href="/contacto/">Consultar disponibilidad</a>
+        <a class="btn btn--glass btn--lg" href="/networking/participar/">Solicitar participación</a>
+      </div>
+    </div>
+    <div class="hero__bar">
+      <p class="hero__pledge">Sin matrícula. Sin permanencia.</p>
+      <div class="hero__dots" role="group" aria-label="Fotografías de portada">
+        {slides.map((s, i) => (
+          <button type="button" class="dot" data-slide={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+            <span class="dot__node" aria-hidden="true" />
+            {s.label}
+          </button>
+        ))}
+        <button type="button" class="dot dot--pause" data-pause>Pausar</button>
+      </div>
+    </div>
+  </div>
+</section>

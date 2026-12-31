@@ -1,0 +1,31 @@
+---
+// "Cómo se conecta": la foto se queda fija y cambia con cada forma de conectar.
+const steps = [
+  { img: 'reunion', alt: 'Sala de reuniones Chatroom', title: 'Entre miembros', text: 'Reuniones internas para conocerse, compartir conocimiento y presentar proyectos.' },
+  { img: 'sala', alt: 'Atlantic Studio preparado para un encuentro', title: 'Con profesionales externos', text: 'Encuentros abiertos a participantes invitados, validados previamente por NODO.' },
+  { img: 'comunes', alt: 'Zona de estar de NODO', title: 'Presencial u online', text: 'Encuentros en nuestros espacios y a distancia, para que la comunidad no dependa de una mesa.' },
+];
+---
+
+<section class="section section--white">
+  <div class="container">
+    <div class="section__head"><h2>Cómo se conecta en NODO</h2></div>
+    <div class="story" data-story>
+      <div class="story__stage">
+        {steps.map((s, i) => (
+          <img class:list={['story__img', { 'is-active': i === 0 }]} src={`/img/v/${s.img}-1600.webp`} alt={s.alt} loading="lazy" />
+        ))}
+      </div>
+      <ol class="story__steps">
+        {steps.map((s, i) => (
+          <li class:list={['story__step', { 'is-active': i === 0 }]} data-step={i}>
+            <img class="story__inline" src={`/img/v/${s.img}-800.webp`} alt={s.alt} loading="lazy" />
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <p class="section__more"><a class="btn btn--dark btn--lg" href="/networking/">Ver cómo funciona el networking</a></p>
+  </div>
+</section>

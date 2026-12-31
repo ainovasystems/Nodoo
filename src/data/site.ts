@@ -114,10 +114,9 @@ export const ESPACIOS: Espacio[] = [
       },
     ],
     photos: [
-      { src: 'hive-1', alt: 'Sala de trabajo The Hive con mesas de madera, sillas ergonómicas y cajoneras', w: 6000, h: 4000 },
-      { src: 'hive-2', alt: 'Puestos de trabajo de The Hive junto a plantas naturales y lámparas de pie', w: 6000, h: 4000 },
-      { src: 'hive-3', alt: 'Vista de The Hive con luz natural entrando por los ventanales', w: 2974, h: 3717 },
-      { src: 'hive-4', alt: 'Mesas de trabajo individuales en The Hive', w: 3200, h: 4000 },
+      { src: 'hive', alt: 'Sala de trabajo The Hive con mesas de madera, sillas ergonómicas y cajoneras', w: 2560, h: 1707 },
+      { src: 'hive-alfombra', alt: 'Puestos de trabajo de The Hive junto a plantas naturales y lámparas de pie', w: 2560, h: 1707 },
+      { src: 'hive-luz', alt: 'Vista de The Hive con luz natural entrando por los ventanales', w: 2048, h: 2560 },
     ],
   },
   {
@@ -147,8 +146,8 @@ export const ESPACIOS: Espacio[] = [
       },
     ],
     photos: [
-      { src: 'chatroom-1', alt: 'Sala de reuniones Chatroom con mesa para diez personas y pantalla de videoconferencia', w: 3854, h: 2890 },
-      { src: 'chatroom-2', alt: 'Mesa de reuniones del Chatroom con pantalla de TV en la pared', w: 5356, h: 3571 },
+      { src: 'reunion', alt: 'Sala de reuniones Chatroom con mesa para diez personas y pantalla de videoconferencia', w: 2560, h: 1920 },
+      { src: 'chatroom', alt: 'Mesa de reuniones del Chatroom con pantalla de TV en la pared', w: 2560, h: 1707 },
     ],
   },
   {
@@ -176,8 +175,8 @@ export const ESPACIOS: Espacio[] = [
       },
     ],
     photos: [
-      { src: 'office-1', alt: 'The Office: sala ejecutiva con ventanales y vistas al puerto de A Coruña', w: 4032, h: 3024 },
-      { src: 'office-2', alt: 'Vistas al mar y al puerto desde los ventanales de The Office', w: 5366, h: 3577 },
+      { src: 'despacho', alt: 'The Office: sala ejecutiva con ventanales y vistas al puerto de A Coruña', w: 2560, h: 1920 },
+      { src: 'vistas', alt: 'Vistas al mar y al puerto desde los ventanales de The Office', w: 2560, h: 1707 },
     ],
   },
   {
@@ -217,9 +216,9 @@ export const ESPACIOS: Espacio[] = [
       { title: 'Horario de acceso', text: 'Disponible de 07:00 a 21:00.' },
     ],
     photos: [
-      { src: 'atlantic-1', alt: 'Atlantic Studio con mesa de reuniones para doce personas y ventanales al mar', w: 6000, h: 4000 },
-      { src: 'atlantic-2', alt: 'Ventanales de madera de Atlantic Studio con luz natural', w: 6000, h: 4000 },
-      { src: 'atlantic-3', alt: 'Vistas al puerto de A Coruña desde Atlantic Studio', w: 5715, h: 3810 },
+      { src: 'sala', alt: 'Atlantic Studio con mesa de reuniones para doce personas y ventanales al mar', w: 2560, h: 1707 },
+      { src: 'ventanales', alt: 'Ventanales de madera de Atlantic Studio con luz natural', w: 2560, h: 1707 },
+      { src: 'puerto', alt: 'Vistas al puerto de A Coruña desde Atlantic Studio', w: 2560, h: 1707 },
     ],
   },
   {
@@ -248,7 +247,7 @@ export const ESPACIOS: Espacio[] = [
       { title: 'Aseos', text: 'Acceso a 2 aseos.' },
     ],
     photos: [
-      { src: 'comunes-1', alt: 'Zona de estar de NODO con mesa alta y taburetes sobre una alfombra', w: 2880, h: 3841 },
+      { src: 'comunes', alt: 'Zona de estar de NODO con mesa alta y taburetes sobre una alfombra', w: 1920, h: 2560 },
     ],
   },
 ];
@@ -286,8 +285,7 @@ export const FAQS: { q: string; a: string }[] = [
 
 /** Devuelve las URLs de una foto en sus anchos generados. */
 export function photoSrcset(p: Photo): string {
-  return [640, 1280, 1920]
-    .filter((w) => w <= p.w)
-    .map((w) => `/img/${p.src}-${w}.webp ${w}w`)
+  return [800, 1600, 2560]
+    .map((w) => `/img/v/${p.src}-${w}.webp ${Math.min(w, p.w)}w`)
     .join(', ');
 }

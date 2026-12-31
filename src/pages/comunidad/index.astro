@@ -1,6 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
-import Crumbs from '@/components/Crumbs.astro';
+import PhotoHero from '@/components/PhotoHero.astro';
 import MemberCard from '@/components/MemberCard.astro';
 import ContactBand from '@/components/ContactBand.astro';
 import { MEMBERS } from '@/data/members';
@@ -10,13 +10,9 @@ const crumbs = [{ name: 'Inicio', path: '/' }, { name: 'Comunidad', path: '/comu
 ---
 
 <Base title="Comunidad | NODO Business Club" description="Quién forma parte de NODO Business Club: profesionales, emprendedores y empresas de la comunidad." schema={[breadcrumbSchema(Astro.site!, crumbs)]}>
-  <Crumbs items={crumbs} />
-  <section class="page-intro">
-    <div class="container stack">
-      <h1>La comunidad</h1>
-      <p class="lead">Profesionales, emprendedores y empresarios que forman parte de NODO: a qué se dedican y qué pueden ofrecerte.</p>
-    </div>
-  </section>
+  <PhotoHero photo="hive-alfombra" alt="Mesas compartidas de The Hive" title="La comunidad" lead="Profesionales, emprendedores y empresarios que forman parte de NODO: a qué se dedican y qué pueden ofrecerte." crumbs={crumbs}>
+    <a class="btn btn--primary btn--lg" href="/comunidad/ficha/">Enviar mi ficha</a>
+  </PhotoHero>
 
   <section class="section section--white">
     <div class="container">
