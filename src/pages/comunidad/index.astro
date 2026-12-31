@@ -1,0 +1,53 @@
+---
+import Base from '@/layouts/Base.astro';
+import Crumbs from '@/components/Crumbs.astro';
+import MemberCard from '@/components/MemberCard.astro';
+import ContactBand from '@/components/ContactBand.astro';
+import { MEMBERS } from '@/data/members';
+import { breadcrumbSchema } from '@/data/schema';
+
+const crumbs = [{ name: 'Inicio', path: '/' }, { name: 'Comunidad', path: '/comunidad/' }];
+---
+
+<Base title="Comunidad | NODO Business Club" description="Quién forma parte de NODO Business Club: profesionales, emprendedores y empresas de la comunidad." schema={[breadcrumbSchema(Astro.site!, crumbs)]}>
+  <Crumbs items={crumbs} />
+  <section class="page-intro">
+    <div class="container stack">
+      <h1>La comunidad</h1>
+      <p class="lead">Profesionales, emprendedores y empresarios que forman parte de NODO: a qué se dedican y qué pueden ofrecerte.</p>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="container">
+      <h2 class="visually-hidden">Directorio de miembros</h2>
+      {
+        MEMBERS.length > 0 ? (
+          <div class="members">
+            {MEMBERS.map((member) => <MemberCard member={member} />)}
+          </div>
+        ) : (
+          <div class="empty">
+            <img src="/img/mark.png" width="512" height="512" alt="" />
+            <h3>El directorio se está formando</h3>
+            <p>Publicaremos cada ficha cuando su protagonista la envíe y autorice la publicación.</p>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container cta-band">
+      <div class="section__head section__head--flush">
+        <h2>¿Ya eres miembro?</h2>
+        <p class="lead">Envíanos tu ficha para aparecer en el directorio. Tú decides qué se publica.</p>
+      </div>
+      <div class="cta-band__actions">
+        <a class="btn btn--primary btn--lg" href="/comunidad/ficha/">Enviar mi ficha</a>
+      </div>
+    </div>
+  </section>
+
+  <ContactBand />
+</Base>

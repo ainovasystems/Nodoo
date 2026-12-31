@@ -1,0 +1,47 @@
+---
+import Base from '@/layouts/Base.astro';
+import Crumbs from '@/components/Crumbs.astro';
+import SpaceCard from '@/components/SpaceCard.astro';
+import ContactBand from '@/components/ContactBand.astro';
+import { ESPACIOS, SEDES } from '@/data/site';
+import { breadcrumbSchema } from '@/data/schema';
+
+const crumbs = [{ name: 'Inicio', path: '/' }, { name: 'Espacios', path: '/espacios/' }];
+const [coruna, lugo] = SEDES;
+---
+
+<Base title="Espacios en A Coruña y Lugo | NODO Business Club" description="Instalaciones de NODO Business Club: puestos de trabajo, salas de reuniones y estudio en A Coruña y Lugo." schema={[breadcrumbSchema(Astro.site!, crumbs)]}>
+  <Crumbs items={crumbs} />
+  <section class="page-intro">
+    <div class="container stack">
+      <h1>Espacios</h1>
+      <p class="lead">Donde la comunidad se encuentra y donde puedes desarrollar tu actividad.</p>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="container">
+      <div class="section__head">
+        <h2>A Coruña</h2>
+        <p class="lead">{coruna.street}. <a class="text-link" href={`/${coruna.slug}/`}>Ver el centro de A Coruña</a></p>
+      </div>
+      <div class="spaces">
+        {ESPACIOS.map((e, i) => <SpaceCard espacio={e} wide={i < 2} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container cta-band">
+      <div class="section__head section__head--flush">
+        <h2>Lugo</h2>
+        <p class="lead">{lugo.street}, {lugo.locality}. Puestos de trabajo y salas para reunirte.</p>
+      </div>
+      <div class="cta-band__actions">
+        <a class="btn btn--dark btn--lg" href={`/${lugo.slug}/`}>Ver el centro de Lugo</a>
+      </div>
+    </div>
+  </section>
+
+  <ContactBand title="¿Buscas un espacio concreto?" />
+</Base>

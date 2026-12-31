@@ -1,0 +1,36 @@
+---
+// Campo de formulario con etiqueta, ayuda y hueco para el error.
+interface Props {
+  form: string;
+  name: string;
+  label: string;
+  type?: 'text' | 'email' | 'tel' | 'url' | 'textarea' | 'select';
+  required?: boolean;
+  autocomplete?: string;
+  maxlength?: number;
+  hint?: string;
+  options?: { value: string; label: string; selected?: boolean }[];
+}
+const { form, name, label, type = 'text', required = false, autocomplete, maxlength = 120, hint, options = [] } = Astro.props;
+const id = `${form}-${name}`;
+const common = { id, name, required, 'data-label': label, 'aria-describedby': hint ? `${id}-hint` : undefined };
+---
+
+<div class="form-field">
+  <label for={id}>{label} {!required && <span class="optional">(opcional)</span>}</label>
+  {
+    type === 'textarea' ? (
+      <textarea {...common} rows="4" maxlength={maxlength} />
+    ) : type === 'select' ? (
+      <select {...common}>
+        {options.map((o) => (
+          <option value={o.value} selected={o.selected}>{o.label}</option>
+        ))}
+      </select>
+    ) : (
+      <input {...common} type={type} autocomplete={autocomplete} maxlength={maxlength} />
+    )
+  }
+  {hint && <p class="form-field__hint" id={`${id}-hint`}>{hint}</p>}
+  <p class="form-field__error" hidden></p>
+</div>

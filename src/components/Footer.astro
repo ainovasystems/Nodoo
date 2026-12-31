@@ -1,5 +1,5 @@
 ---
-import { ESPACIOS, SEDES, SITE } from '@/data/site';
+import { SEDES, SITE } from '@/data/site';
 const year = new Date().getFullYear();
 ---
 
@@ -10,13 +10,17 @@ const year = new Date().getFullYear();
         <a href="/" aria-label="NODO Business Club, inicio">
           <img src="/img/logo-light.webp" width="520" height="200" alt="NODO Business Club" loading="lazy" />
         </a>
-        <p>{SITE.tagline}. Coworking, salas de reuniones y estudio profesional en A Coruña y Lugo.</p>
+        <p>{SITE.tagline}. Comunidad profesional y centro de negocios en A Coruña, Lugo y online.</p>
       </div>
 
-      <nav aria-label="Espacios">
-        <h2>Espacios</h2>
+      <nav aria-label="Secciones">
+        <h2>NODO</h2>
         <ul>
-          {ESPACIOS.map((e) => <li><a href={`/espacios/${e.slug}/`}>{e.name}</a></li>)}
+          <li><a href="/comunidad/">Comunidad</a></li>
+          <li><a href="/networking/">Networking</a></li>
+          <li><a href="/espacios/">Espacios</a></li>
+          <li><a href="/membresia/">Membresía</a></li>
+          <li><a href="/contacto/">Contacto</a></li>
         </ul>
       </nav>
 

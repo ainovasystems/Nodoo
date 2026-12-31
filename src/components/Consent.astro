@@ -1,0 +1,15 @@
+---
+interface Props {
+  name: string;
+  label?: string;
+}
+const { name, label } = Astro.props;
+---
+
+<div class="form-field">
+  <label class="form-check">
+    <input name={name} type="checkbox" required data-label={label} />
+    <span><slot /></span>
+  </label>
+  <p class="form-field__error" hidden></p>
+</div>

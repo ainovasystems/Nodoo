@@ -1,0 +1,57 @@
+---
+import Base from '@/layouts/Base.astro';
+import Crumbs from '@/components/Crumbs.astro';
+import Field from '@/components/Field.astro';
+import Consent from '@/components/Consent.astro';
+import { SITE } from '@/data/site';
+
+const crumbs = [{ name: 'Inicio', path: '/' }, { name: 'Comunidad', path: '/comunidad/' }, { name: 'Ficha de miembro', path: '/comunidad/ficha/' }];
+const f = 'ficha';
+---
+
+<Base title="Ficha de miembro | NODO Business Club" description="Formulario para que los miembros de NODO aparezcan en el directorio de la comunidad." noindex>
+  <Crumbs items={crumbs} />
+  <section class="page-intro">
+    <div class="container stack">
+      <h1>Tu ficha en el directorio</h1>
+      <p class="lead">
+        Al enviar se abre un correo con tus respuestas. <strong>Adjunta tu fotografía a ese correo</strong> antes de enviarlo.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="container narrow">
+      <form class="form" novalidate data-mail-form data-email={SITE.email} data-subject="Ficha de miembro" data-done="Ficha preparada: adjunta tu fotografía al correo y envíalo.">
+        <div class="form__row">
+          <Field form={f} name="firstName" label="Nombre" autocomplete="given-name" required />
+          <Field form={f} name="lastName" label="Apellidos" autocomplete="family-name" required />
+        </div>
+        <div class="form__row">
+          <Field form={f} name="company" label="Empresa o marca" autocomplete="organization" required />
+          <Field form={f} name="sector" label="Sector profesional" required />
+        </div>
+        <Field form={f} name="description" label="Breve descripción de tu actividad" type="textarea" maxlength={300} hint="Máximo 300 caracteres." required />
+        <Field form={f} name="services" label="Servicios que ofreces" type="textarea" maxlength={300} hint="Separados por comas." required />
+        <div class="form__row">
+          <Field form={f} name="web" label="Web" type="url" />
+          <Field form={f} name="linkedin" label="LinkedIn" type="url" />
+        </div>
+        <div class="form__hp" aria-hidden="true"><input name="website_hp" type="text" tabindex="-1" autocomplete="off" aria-label="No rellenes este campo" /></div>
+        <Consent name="publish" label="Autorizo la publicación de mi ficha y fotografía en nodobc.com">
+          Autorizo a {SITE.name} a publicar en su web mi fotografía, nombre y apellidos, empresa, sector, descripción, servicios y enlaces.
+          Puedo retirar esta autorización cuando quiera escribiendo a {SITE.email}.
+        </Consent>
+        <Consent name="privacy">
+          He leído la <a class="text-link" href="/legal/privacidad/">política de privacidad</a>.
+        </Consent>
+        <button class="btn btn--primary btn--lg" type="submit">Preparar mi ficha</button>
+        <p class="form__status" role="status" hidden></p>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import '@/scripts/mail-form';
+</script>

@@ -243,3 +243,9 @@ export function buildSeed(now = new Date()): DemoState {
     invoices: buildInvoices(today),
   };
 }
+
+/** Qué incluye cada plan en la demo. La web pública no publica planes ni precios. */
+export const PLAN_FEATURES: Record<string, string[]> = {
+  'hive-basic': ['Escritorio estándar asignado al llegar', 'WiFi de alta velocidad', 'Cajonera personal', 'Acceso a zonas comunes'],
+  'hive-plus': ['Escritorio a elegir según disponibilidad', 'WiFi de alta velocidad', 'Cajonera personal', 'Acceso a zonas comunes'],
+};

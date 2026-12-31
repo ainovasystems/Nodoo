@@ -1,8 +1,7 @@
 ---
 import Base from '@/layouts/Base.astro';
 import Picture from '@/components/Picture.astro';
-import Rates from '@/components/Rates.astro';
-import { ESPACIOS, PLANES, SEDES, SITE, TARIFAS_SALAS, type Espacio } from '@/data/site';
+import { ESPACIOS, SEDES, SITE, type Espacio } from '@/data/site';
 import { breadcrumbSchema, espacioSchema } from '@/data/schema';
 
 export function getStaticPaths() {
@@ -16,14 +15,12 @@ const { espacio } = Astro.props;
 const site = Astro.site!;
 const coruna = SEDES[0];
 const others = ESPACIOS.filter((e) => e.slug !== espacio.slug);
-const hasRates = TARIFAS_SALAS.some((t) => t.slug === espacio.slug);
-const isHive = espacio.slug === 'the-hive';
 const crumbs = [
   { name: 'Inicio', path: '/' },
-  { name: 'Espacios', path: '/#espacios' },
+  { name: 'Espacios', path: '/espacios/' },
   { name: espacio.name, path: `/espacios/${espacio.slug}/` },
 ];
-const cta = isHive ? 'Reservar una visita' : 'Consultar disponibilidad';
+const cta = 'Consultar disponibilidad';
 const title = `${espacio.name}: ${espacio.kind.toLowerCase()} en ${coruna.city} | ${SITE.name}`;
 ---
 
@@ -31,7 +28,7 @@ const title = `${espacio.name}: ${espacio.kind.toLowerCase()} en ${coruna.city} 
   <nav class="breadcrumb container" aria-label="Ruta de navegación">
     <ol>
       <li><a href="/">Inicio</a></li>
-      <li><a href="/#espacios">Espacios</a></li>
+      <li><a href="/espacios/">Espacios</a></li>
       <li aria-current="page">{espacio.name}</li>
     </ol>
   </nav>
@@ -47,7 +44,6 @@ const title = `${espacio.name}: ${espacio.kind.toLowerCase()} en ${coruna.city} 
       <dl class="facts">
         {espacio.capacity && <div><dt>Capacidad</dt><dd>Hasta {espacio.capacity} personas</dd></div>}
         <div><dt>Horario</dt><dd>{espacio.hours ?? coruna.hours?.label}</dd></div>
-        <div><dt>Precio</dt><dd>{espacio.priceFrom}</dd></div>
         <div><dt>Dónde</dt><dd>{coruna.street}, {coruna.locality}</dd></div>
       </dl>
     </div>
@@ -91,52 +87,14 @@ const title = `${espacio.name}: ${espacio.kind.toLowerCase()} en ${coruna.city} 
     </div>
   </section>
 
-  {
-    (hasRates || isHive) && (
-      <section class="section section--white">
-        <div class="container">
-          <div class="section__head">
-            <h2>Tarifas de {espacio.name}</h2>
-            <p class="lead">Precios sin IVA.</p>
-          </div>
-          {isHive ? (
-            <div class="plans">
-              {PLANES.map((p) => (
-                <article class:list={['plan', { 'plan--featured': p.featured }]}>
-                  <div class="plan__head">
-                    <h3>{p.name}</h3>
-                    {p.featured && <span class="plan__flag">El más elegido</span>}
-                  </div>
-                  <p class="plan__price">
-                    <span class="plan__amount">{p.price} €</span>
-                    <span class="plan__unit">{p.unit}</span>
-                  </p>
-                  <ul class="checklist">
-                    {p.features.map((f) => <li>{f}</li>)}
-                  </ul>
-                  <div class="plan__terms">
-                    <span class="chip">Sin permanencia</span>
-                    <span class="chip">Sin matrícula</span>
-                  </div>
-                </article>
-              ))}
-            </div>
-          ) : (
-            <Rates only={espacio.slug} />
-          )}
-        </div>
-      </section>
-    )
-  }
-
   <section class="section section--dark on-dark" id="reservar">
     <div class="container cta-band">
       <div class="section__head section__head--flush">
-        <h2>{isHive ? `Ven a conocer ${espacio.name}` : `Reserva ${espacio.name}`}</h2>
+        <h2>{`Ven a conocer ${espacio.name}`}</h2>
         <p class="lead">Escríbenos o llámanos y te confirmamos disponibilidad para el día que necesitas.</p>
       </div>
       <div class="cta-band__actions">
-        <a class="btn btn--primary btn--lg" href="/#contacto">{cta}</a>
+        <a class="btn btn--primary btn--lg" href="/contacto/">{cta}</a>
         <a class="btn btn--on-dark btn--lg" href={`tel:${SITE.phoneHref}`}>Llamar al {SITE.phone}</a>
       </div>
     </div>

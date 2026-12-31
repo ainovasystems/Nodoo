@@ -1,0 +1,21 @@
+---
+import { SITE } from '@/data/site';
+interface Props {
+  title?: string;
+  text?: string;
+}
+const { title = '¿Quieres formar parte de NODO?', text = 'Cuéntanos a qué te dedicas y qué buscas. Sin matrícula y sin permanencia.' } = Astro.props;
+---
+
+<section class="section section--dark on-dark">
+  <div class="container cta-band">
+    <div class="section__head section__head--flush">
+      <h2>{title}</h2>
+      <p class="lead">{text}</p>
+    </div>
+    <div class="cta-band__actions">
+      <a class="btn btn--primary btn--lg" href="/contacto/">Consultar disponibilidad</a>
+      <a class="btn btn--on-dark btn--lg" href={`tel:${SITE.phoneHref}`}>Llamar al {SITE.phone}</a>
+    </div>
+  </div>
+</section>
